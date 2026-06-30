@@ -1,33 +1,21 @@
 { config, pkgs, ... }:
 
 {
-  # X11  
+  # X11 + Openbox
   services.xserver.enable = true;
+  services.xserver.windowManager.openbox.enable = true;
 
-  # Wayland
-  services.displayManager.gdm = {
+  services.displayManager.lightdm.enable = true;
+  services.displayManager.autoLogin = {
     enable = true;
-    wayland = true;
+    user = "mpanic";
   };
-  # environment.variables = {                                                                                               
-  #   GDM_DEVICE = "/dev/dri/renderD129";  # AMD RX 9070                                                                    
-  # };
-  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     variant = "";
   };
-
-  services.displayManager.autoLogin = {
-    enable = true;
-    user = "mpanic";
-  };
-
-  environment.systemPackages = with pkgs; [
-    adwaita-icon-theme # GNOME default cursos and icons
-  ];
 
   fonts.fontconfig = {
     enable = true;
@@ -52,12 +40,6 @@
     AllowHybridSleep = "no";
   };
 
-  environment.sessionVariables = {                                                                                   
-    ELECTRON_OZONE_PLATFORM_HINT = "wayland";                                                                        
-    NIXOS_OZONE_WL = "1";                                                                                            
-    QT_QPA_PLATFORM = "wayland";                                                                                     
-  };
-
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -67,9 +49,13 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
-
-    #media-session.enable = true;
   };
+
+  environment.systemPackages = with pkgs; [
+    tint2
+    xorg.xsetroot
+    xfce.thunar
+  ];
 
   programs.firefox.enable = true;
 

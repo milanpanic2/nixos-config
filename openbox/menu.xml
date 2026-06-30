@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+
+<menu id="root-menu" label="Menu">
+  <item label="Terminal">
+    <action name="Execute"><command>ghostty</command></action>
+  </item>
+  <item label="Firefox">
+    <action name="Execute"><command>firefox</command></action>
+  </item>
+  <item label="VSCodium">
+    <action name="Execute"><command>codium</command></action>
+  </item>
+  <item label="Files">
+    <action name="Execute"><command>thunar</command></action>
+  </item>
+  <item label="btop">
+    <action name="Execute"><command>ghostty -e btop</command></action>
+  </item>
+  <separator />
+  <item label="Reconfigure">
+    <action name="Reconfigure" />
+  </item>
+  <item label="Log Out">
+    <action name="Exit"><prompt>yes</prompt></action>
+  </item>
+</menu>
+
+</openbox_menu>

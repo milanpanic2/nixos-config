@@ -1,5 +1,5 @@
 {
-  description = "Nix flake mainly for using older sunshine because of a bug with amd and wlrtoos";
+  description = "NixOS homelab: RTX 3090, X11+Openbox, Sunshine NVFBC streaming, K3s cluster";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

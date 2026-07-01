@@ -4,7 +4,7 @@
   home = {
     username = "mpanic";
     homeDirectory = "/home/mpanic";
-    stateVersion = "25.11";
+    stateVersion = "26.05";
   };
 
   programs.home-manager.enable = true;
@@ -28,11 +28,27 @@
       name = "Noto Sans";
       size = 11;
     };
+    theme = {
+      name = "Adwaita-dark";
+    };
+    gtk4.theme = null;
+  };
+
+  # Cursor size for HiDPI (default 24 is tiny at 4K)
+  home.pointerCursor = {
+    name = "Adwaita";
+    package = pkgs.adwaita-icon-theme;
+    size = 36;
+    x11.enable = true;
   };
 
   # Openbox config files → ~/.config/openbox/
   xdg.configFile."openbox/menu.xml".source = ./openbox/menu.xml;
+  xdg.configFile."openbox/rc.xml".source = ./openbox/rc.xml;
   xdg.configFile."openbox/autostart".source = ./openbox/autostart;
+
+  # tint2 panel config → ~/.config/tint2/tint2rc
+  xdg.configFile."tint2/tint2rc".source = ./openbox/tint2rc;
 
   home.packages = with pkgs; [ code-server ];
 
@@ -52,9 +68,8 @@
     };
   };
 
-  programs.vscode = {
+  programs.vscodium = {
     enable = true;
-    package = pkgs.vscodium;
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
         charliermarsh.ruff

@@ -26,7 +26,7 @@
 
   # Kernel version
   boot.kernelPackages = pkgs.linuxPackages_6_18;
-  system.stateVersion = "25.11"; # NixOS state version
+  system.stateVersion = "26.05"; # NixOS state version
 
   hardware.enableAllFirmware = true;
   hardware.firmware = with pkgs; [ linux-firmware ];

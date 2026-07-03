@@ -9,19 +9,12 @@
 
   programs.home-manager.enable = true;
 
-  programs.git = {
-    # add this
-    enable = true;
-    #  userName = "Milan Panic";
-    # userEmail = "you@example.com";
-  };
-
   fonts.fontconfig.defaultFonts = {
     sansSerif = [ "Noto Sans" ];
     monospace = [ "Noto Sans Mono" ];
   };
 
-  # GTK font settings (for Thunar, Firefox, etc.)
+  # Chicago95 (Windows 95) theme for GTK apps (Thunar, Firefox chrome, etc.)
   gtk = {
     enable = true;
     font = {
@@ -29,26 +22,40 @@
       size = 11;
     };
     theme = {
-      name = "Adwaita-dark";
+      name = "Chicago95";
+      package = pkgs.chicago95;
     };
-    gtk4.theme = null;
+    iconTheme = {
+      name = "Chicago95";
+      package = pkgs.chicago95;
+    };
   };
 
-  # Cursor size for HiDPI (default 24 is tiny at 4K)
+  # The X11 cursor is NOT scaled by GTK's window scaling, so set its real pixel
+  # size directly. 48 ≈ a normal cursor on a 5K panel; bump to 64 if still small.
   home.pointerCursor = {
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
-    size = 36;
+    size = 48;
     x11.enable = true;
   };
 
-  # Openbox config files → ~/.config/openbox/
-  xdg.configFile."openbox/menu.xml".source = ./openbox/menu.xml;
-  xdg.configFile."openbox/rc.xml".source = ./openbox/rc.xml;
-  xdg.configFile."openbox/autostart".source = ./openbox/autostart;
-
-  # tint2 panel config → ~/.config/tint2/tint2rc
-  xdg.configFile."tint2/tint2rc".source = ./openbox/tint2rc;
+  # XFCE settings, seeded declaratively so the desktop comes up scaled + themed.
+  xfconf.settings = {
+    # HiDPI: integer 2x scaling with the X server pinned at 96 DPI (desktop.nix).
+    xsettings = {
+      "Gdk/WindowScalingFactor" = 2;
+      "Xft/DPI" = 96;
+      "Net/ThemeName" = "Chicago95";
+      "Net/IconThemeName" = "Chicago95";
+      "Gtk/FontName" = "Noto Sans 11";
+    };
+    # Window borders/titlebars
+    xfwm4 = {
+      "general/theme" = "Chicago95";
+      "general/title_font" = "Noto Sans Bold 9";
+    };
+  };
 
   home.packages = with pkgs; [ code-server ];
 

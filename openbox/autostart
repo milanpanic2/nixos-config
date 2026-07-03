@@ -1,9 +1,0 @@
-# Disable screen blanking (headless streaming server)
-xset s off &
-xset -dpms &
-
-# Background color
-xsetroot -solid "#2e3440" &
-
-# Top panel
-tint2 &

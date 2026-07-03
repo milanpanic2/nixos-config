@@ -1,15 +1,6 @@
 { config, pkgs, ... }:
 
 {
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
   imports = [
     ./hardware-configuration.nix
     ./modules/nvidia.nix
@@ -18,6 +9,7 @@
     ./modules/k3s.nix
     ./modules/openssh.nix
     ./modules/pihole.nix
+    ./modules/tailscale.nix
   ];
 
   # Bootloader.
@@ -29,7 +21,6 @@
   system.stateVersion = "26.05"; # NixOS state version
 
   hardware.enableAllFirmware = true;
-  hardware.firmware = with pkgs; [ linux-firmware ];
 
   nixpkgs.config.allowUnfree = true;
 
@@ -46,7 +37,6 @@
       "k3s"
     ];
     packages = with pkgs; [
-      kdePackages.kate
       #  thunderbird
     ];
   };

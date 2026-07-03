@@ -10,6 +10,10 @@
   services.k3s = {
     enable = true;
     role = "server";
+    # Pin the k3s minor. k3s is stateful (etcd) and k8s has no supported
+    # downgrade, so a floating version could migrate etcd on a rebuild and then
+    # block a NixOS rollback. Bump this deliberately, one minor at a time.
+    package = pkgs.k3s_1_35;
     extraFlags = toString [
       "--disable traefik"
       "--disable servicelb"  # metallb

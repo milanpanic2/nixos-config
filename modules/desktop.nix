@@ -1,19 +1,24 @@
 { config, pkgs, ... }:
 
 {
-  # X11 + Openbox
+  # X11 + XFCE (full DE, stays X11 long-term so NVFBC capture keeps working)
   services.xserver.enable = true;
-  services.xserver.windowManager.openbox.enable = true;
+  services.xserver.desktopManager.xfce.enable = true;
+
+  # dconf D-Bus service — needed so home-manager can apply theme/cursor settings.
+  programs.dconf.enable = true;
 
   services.displayManager.sddm.enable = true;
+  services.displayManager.defaultSession = "xfce";
   services.displayManager.autoLogin = {
     enable = true;
     user = "mpanic";
   };
 
-  # 4K at 150% scaling (DPI 144 = 96 × 1.5)
-  # 5K at 200% scaling (DPI 192)
-  services.xserver.dpi = 192;
+  # Keep the X server at 96 DPI and do HiDPI via XFCE's integer 2x window scaling
+  # (set in home-manager xfconf). Forcing 96 here stops the dummy-plug EDID's
+  # physical size from producing a weird auto-DPI that double-scales fonts.
+  services.xserver.dpi = 96;
 
   # The dummy-plug EDID only advertises up to 4K, so X never creates a 5K mode
   # and Moonlight's 5120x2880 request black-screens. Define the mode ourselves and
@@ -28,7 +33,7 @@
   services.xserver.screenSection = ''
     SubSection "Display"
       Depth 24
-      Modes "3840x2160" "5120x2880"
+      Modes "5120x2880" "3840x2160"
       Virtual 5120 2880
     EndSubSection
   '';
@@ -74,16 +79,14 @@
   };
 
   environment.systemPackages = with pkgs; [
-    tint2
-    xsetroot
-    thunar
-    lxappearance # GTK theme/font/icon settings
-    arandr # display/resolution settings (GUI for xrandr)
-    obconf # Openbox window manager settings
-    pavucontrol # audio settings
+    chicago95 # Windows 95 GTK + icon + xfwm4 theme
+    pavucontrol # audio mixer GUI ("PulseAudio Volume Control")
+    xfce.xfce4-pulseaudio-plugin # panel volume control / audio menu
+    xfce.xfce4-whiskermenu-plugin # flat searchable favorites menu (add to panel)
+    xfce.mousepad # lightweight GTK text editor (GTK, scales cleanly — replaces Kate)
+    # (thunar, appearance/display/WM settings, and the classic Applications
+    #  Menu all ship with XFCE)
   ];
 
   programs.firefox.enable = true;
-
-  services.printing.enable = true;
 }

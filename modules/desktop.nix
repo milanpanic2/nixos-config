@@ -81,9 +81,9 @@
   environment.systemPackages = with pkgs; [
     chicago95 # Windows 95 GTK + icon + xfwm4 theme
     pavucontrol # audio mixer GUI ("PulseAudio Volume Control")
-    xfce.xfce4-pulseaudio-plugin # panel volume control / audio menu
-    xfce.xfce4-whiskermenu-plugin # flat searchable favorites menu (add to panel)
-    xfce.mousepad # lightweight GTK text editor (GTK, scales cleanly — replaces Kate)
+    xfce4-pulseaudio-plugin # panel volume control / audio menu
+    xfce4-whiskermenu-plugin # flat searchable favorites menu (add to panel)
+    mousepad # lightweight GTK text editor (GTK, scales cleanly — replaces Kate)
     # (thunar, appearance/display/WM settings, and the classic Applications
     #  Menu all ship with XFCE)
   ];

@@ -9,18 +9,18 @@
 
   programs.home-manager.enable = true;
 
-  programs.git = {                       # add this
+  programs.git = {
     enable = true;
-    #  userName = "Milan Panic";
-    # userEmail = "you@example.com";
+    userName = "Milan Panic";
+    userEmail = "pax7748@gmail.com";
   };
 
   fonts.fontconfig.defaultFonts = {
     sansSerif = [ "Noto Sans" ];
     monospace = [ "Noto Sans Mono" ];
   };
-                                                                                                              
-  gtk = {         
+
+  gtk = {
     enable = true;
   };
 
@@ -38,7 +38,6 @@
       document-font-name = "Noto Sans 12";
       font-antialiasing = "rgba";
       font-hinting = "slight";
-      # text-scaling-factor = 1.14; # if using amdgpu.virtual_display no DPI info
     };
 
     "org/gnome/desktop/session" = {
@@ -53,7 +52,6 @@
       lock-enabled = false;
     };
   };
-
 
   home.packages = with pkgs; [ code-server ];
 
@@ -95,22 +93,22 @@
         pkief.material-icon-theme
       ];
       userSettings = {
-        "telemetry.telemetryLevel"                   = "off";
-        "editor.fontFamily"                          = "Noto Sans Mono";
-        "editor.fontSize"                            = 16;
-        "terminal.integrated.fontFamily"             = "Noto Sans Mono";
-        "nix.enableLanguageServer"                   = true;
-        "nix.serverPath"                             = "nil";
-        "redhat.telemetry.enabled"                   = false;
-        "gitlens.telemetry.enabled"                  = false;
-        "workbench.colorTheme"                       = "Default Dark Modern";
-        "workbench.iconTheme"                        = "material-icon-theme";
-        "editor.overtype"                            = false;
+        "telemetry.telemetryLevel"                    = "off";
+        "editor.fontFamily"                           = "Noto Sans Mono";
+        "editor.fontSize"                             = 16;
+        "terminal.integrated.fontFamily"              = "Noto Sans Mono";
+        "nix.enableLanguageServer"                    = true;
+        "nix.serverPath"                              = "nil";
+        "redhat.telemetry.enabled"                    = false;
+        "gitlens.telemetry.enabled"                   = false;
+        "workbench.colorTheme"                        = "Default Dark Modern";
+        "workbench.iconTheme"                         = "material-icon-theme";
+        "editor.overtype"                             = false;
         "python.analysis.typeCheckingMode"            = "basic";
         "python.analysis.diagnosticSeverityOverrides" = {
           "reportOptionalMemberAccess"                = "warning";
         };
-        "python.languageServer"                      = "Pyright";
+        "python.languageServer"                       = "Pyright";
         "python.analysis.autoImportCompletions"       = true;
         "python.analysis.diagnosticMode"              = "workspace";
         "python.analysis.autoSearchPaths"             = true;
@@ -119,28 +117,28 @@
         "python.analysis.inlayHints.functionReturnTypes" = true;
         "python.analysis.inlayHints.variableTypes"   = true;
         "python.analysis.inlayHints.pytestParameters" = true;
-        "editor.formatOnPaste"                       = true;
-        "editor.formatOnType"                        = true;
-        "editor.formatOnSave"                        = true;
-        "editor.inlayHints.enabled"                  = "onUnlessPressed";
-        "editor.stickyScroll.enabled"                = true;
-        "editor.bracketPairColorization.enabled"     = true;
-        "editor.guides.bracketPairs"                 = "active";
-        "editor.parameterHints.enabled"              = true;
-        "editor.parameterHints.cycle"                = true;
-        "editor.suggest.localityBonus"               = true;
-        "editor.suggest.showStatusBar"               = true;
-        "editor.suggest.preview"                     = true;
-        "editor.suggestSelection"                    = "recentlyUsedByPrefix";
+        "editor.formatOnPaste"                        = true;
+        "editor.formatOnType"                         = true;
+        "editor.formatOnSave"                         = true;
+        "editor.inlayHints.enabled"                   = "onUnlessPressed";
+        "editor.stickyScroll.enabled"                 = true;
+        "editor.bracketPairColorization.enabled"      = true;
+        "editor.guides.bracketPairs"                  = "active";
+        "editor.parameterHints.enabled"               = true;
+        "editor.parameterHints.cycle"                 = true;
+        "editor.suggest.localityBonus"                = true;
+        "editor.suggest.showStatusBar"                = true;
+        "editor.suggest.preview"                      = true;
+        "editor.suggestSelection"                     = "recentlyUsedByPrefix";
         "pyright.completeFunctionParens"              = true;
-        "workbench.editor.wrapTabs"                  = true;
-        "workbench.editor.tabSizing"                 = "fit";
-        "workbench.editor.limit.enabled"             = true;
-        "workbench.editor.limit.value"               = 10;
-        "workbench.editor.limit.perEditorGroup"      = true;
-        "workbench.editor.limit.excludeDirty"        = true;
+        "workbench.editor.wrapTabs"                   = true;
+        "workbench.editor.tabSizing"                  = "fit";
+        "workbench.editor.limit.enabled"              = true;
+        "workbench.editor.limit.value"                = 10;
+        "workbench.editor.limit.perEditorGroup"       = true;
+        "workbench.editor.limit.excludeDirty"         = true;
         "yaml.schemas" = {
-          "kubernetes"                               = [
+          "kubernetes" = [
             "manifests/namespaces/**/*.yaml"
             "manifests/argocd/**/*.yaml"
             "manifests/cert-manager/**/*.yaml"
@@ -150,12 +148,12 @@
           ];
         };
         "[yaml]" = {
-          "editor.defaultFormatter"                  = "redhat.vscode-yaml";
+          "editor.defaultFormatter" = "redhat.vscode-yaml";
         };
         "[python]" = {
-          "editor.defaultFormatter"                  = "charliermarsh.ruff";
+          "editor.defaultFormatter" = "charliermarsh.ruff";
           "editor.codeActionsOnSave" = {
-            "source.organizeImports.ruff"            = "explicit";
+            "source.organizeImports.ruff" = "explicit";
           };
         };
       };

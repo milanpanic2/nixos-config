@@ -1,5 +1,5 @@
 {
-  description = "Nix flake mainly for using older sunshine because of a bug with amd and wlrtoos";
+  description = "NixOS configurations for nixos and paxos";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -12,16 +12,32 @@
   };
 
   outputs = { self, nixpkgs, nixpkgs-stable, home-manager, ... }: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit nixpkgs-stable; };
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.mpanic = import ./home.nix;
-        }
-      ];
+    nixosConfigurations = {
+
+      nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nixpkgs-stable; };
+        modules = [
+          ./hosts/nixos
+          home-manager.nixosModules.home-manager {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.mpanic = import ./hosts/nixos/home.nix;
+          }
+        ];
+      };
+
+      paxos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nixpkgs-stable; };
+        modules = [
+          ./hosts/paxos
+          home-manager.nixosModules.home-manager {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.mpanic2 = import ./hosts/paxos/home.nix;
+          }
+        ];
+      };
+
     };
   };
 }

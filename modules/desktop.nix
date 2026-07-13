@@ -20,11 +20,6 @@
     variant = "";
   };
 
-  services.displayManager.autoLogin = {
-    enable = true;
-    user = "mpanic";
-  };
-
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme # GNOME default cursos and icons
   ];

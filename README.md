@@ -1,13 +1,31 @@
-NixOS homelab: RTX 3090, X11+Openbox, Sunshine NVFBC streaming, K3s cluster.
+NixOS homelab flake with two hosts:
+
+- **nixos** — workstation/homelab (Ryzen 7950X, RTX 3090, RX 9070). XFCE + Chicago95, Sunshine NVFBC streaming, K3s cluster, Tailscale subnet router.
+- **paxos** — hometown Moonlight client (AMD GPU). KDE Plasma, Tailscale client.
+
+Each host lives under `hosts/<host>/` and composes shared modules from `modules/`.
 
 ## Usage
+
+Pick the host with the `#<name>` flake attribute (`#nixos` or `#paxos`):
 
 ```bash
 # Apply config changes live
 sudo nixos-rebuild switch --flake /etc/nixos#nixos
+sudo nixos-rebuild switch --flake /etc/nixos#paxos
 
 # Apply config changes after reboot
 sudo nixos-rebuild boot --flake /etc/nixos#nixos && sudo reboot
+```
+
+### First run
+
+On a fresh system, flakes aren't enabled yet, so the *first* rebuild has to opt in on
+the command line (the config enables them permanently after that):
+
+```bash
+sudo nixos-rebuild switch --flake /etc/nixos#nixos \
+  --extra-experimental-features "nix-command flakes"
 ```
 
 ## Updating

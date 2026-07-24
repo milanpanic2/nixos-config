@@ -33,6 +33,14 @@
     xsettings = {
       "Gdk/WindowScalingFactor" = 2;
       "Xft/DPI" = 96;
+      # GTK apps (Firefox, Ghostty, mousepad, Thunar) draw their own client-side
+      # cursors and read the size from XSETTINGS, not from the X server cursor
+      # that home.pointerCursor sizes. Without this they fall back to ~24px and
+      # look tiny. 43 is the visual match to the 48px desktop cursor under this
+      # panel's scaling (the Adwaita theme's discrete sizes make 42/43 the two
+      # nearest steps). Keep the theme name in sync with home.pointerCursor.name.
+      "Gtk/CursorThemeName" = "Adwaita";
+      "Gtk/CursorThemeSize" = 43;
     };
     # The panel does NOT honor Gdk/WindowScalingFactor, so set px sizes by hand.
     "xfce4-panel" = {

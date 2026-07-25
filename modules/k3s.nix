@@ -5,6 +5,7 @@
     kubernetes-helm
     k9s
     kubectx
+    kubefwd
   ];
 
   services.k3s = {
@@ -16,7 +17,7 @@
     package = pkgs.k3s_1_35;
     extraFlags = toString [
       "--disable traefik"
-      "--disable servicelb"  # metallb
+      "--disable servicelb" # metallb
       "--write-kubeconfig-mode=644"
       "--write-kubeconfig-group=k3s"
       "--prefer-bundled-bin"
@@ -36,14 +37,20 @@
     "d /var/lib/rancher/k3s/agent/etc/containerd 0755 root root -"
   ];
 
-  users.groups.k3s = {};
+  users.groups.k3s = { };
 
   environment.sessionVariables = {
     KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
   };
 
-  networking.firewall.allowedTCPPorts = [ 53 6443 ];
+  networking.firewall.allowedTCPPorts = [
+    53
+    6443
+  ];
   networking.firewall.allowedUDPPorts = [ 8472 ];
   networking.firewall.checkReversePath = "loose";
-  networking.firewall.trustedInterfaces = [ "cni0" "flannel.1" ];
+  networking.firewall.trustedInterfaces = [
+    "cni0"
+    "flannel.1"
+  ];
 }

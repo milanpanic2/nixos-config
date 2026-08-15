@@ -22,6 +22,8 @@
       "--write-kubeconfig-group=k3s"
       "--prefer-bundled-bin"
       "--tls-san 192.168.8.208"
+      "--tls-san 100.93.156.114" # tailscale IP
+      "--tls-san nixos-1" # tailscale MagicDNS hostname
     ];
     containerdConfigTemplate = ''
       {{ template "base" . }}

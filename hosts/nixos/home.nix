@@ -57,7 +57,11 @@
     x11.enable = true;
   };
 
-  home.packages = with pkgs; [ code-server ];
+  home.packages = with pkgs; [
+    code-server
+    jetbrains.idea-oss # IntelliJ IDEA Community successor (open-source build)
+    jetbrains.pycharm-oss # PyCharm Community successor (open-source build)
+  ];
 
   systemd.user.startServices = "sd-switch";
 
@@ -81,6 +85,20 @@
       settings = {
         "ui.systemUsesDarkTheme" = 1; # dark toolbars/menus
         "layout.css.prefers-color-scheme.content-override" = 0; # dark web content
+
+        # Hardware acceleration on NVIDIA. WebRender/WebGL otherwise fall back to
+        # CPU software rasterization when VRAM is tight (the box shares the GPU
+        # with llama-server) — that's what pegged cores on Google Maps' WebGL
+        # tiles. force-enabled bypasses the driver blocklist so it stays on GPU.
+        "gfx.webrender.all" = true;
+        "gfx.webrender.compositor.force-enabled" = true;
+        "webgl.force-enabled" = true;
+
+        # GPU video decode via nvidia-vaapi-driver (already in the store). Needs
+        # the LIBVA_DRIVER_NAME/NVD_BACKEND env in modules/nvidia.nix to work.
+        "media.ffmpeg.vaapi.enabled" = true;
+        "media.rdd-ffmpeg.enabled" = true;
+        "media.hardware-video-decoding.force-enabled" = true;
       };
     };
   };

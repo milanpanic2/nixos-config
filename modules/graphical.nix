@@ -11,9 +11,11 @@
   programs.dconf.enable = true;
 
   # Keyboard layout (used by both X11 and Wayland sessions).
+  # us + Bulgarian Cyrillic phonetic (QWERTY-mapped). Toggle with Alt+Shift.
   services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+    layout = "us,bg";
+    variant = ",phonetic";
+    options = "grp:alt_shift_toggle";
   };
 
   fonts.fontconfig = {

@@ -17,6 +17,15 @@
 
   boot.blacklistedKernelModules = [ "nouveau" ];
 
+  # VA-API GPU video decode via nvidia-vaapi-driver. Set at the session level
+  # because the SDDM-launched XFCE session doesn't source home-manager's vars
+  # (same reason modules/display-5k.nix exports XCURSOR_SIZE here).
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct"; # required for nvidia-vaapi-driver 0.0.11+
+    MOZ_DISABLE_RDD_SANDBOX = "1"; # let Firefox's sandboxed decoder reach the driver
+  };
+
   environment.systemPackages = with pkgs; [
     cudaPackages.cudatoolkit
   ];

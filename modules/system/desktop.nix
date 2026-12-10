@@ -1,12 +1,6 @@
 { pkgs, ... }:
 
-# Shared KDE Plasma 6 desktop (Wayland) for every host — GPU-agnostic. Pair it
-# with exactly one modules/gpu/*.nix for the host's card. GPU-specific session
-# vars (KWIN_DRM_DEVICES, VK_DRIVER_FILES, LIBVA_DRIVER_NAME, …) live in those
-# GPU modules, NOT here; NixOS merges their environment.sessionVariables with the
-# generic ones below, so the session sees the union no matter which GPU the host
-# has. The per-user look (panel/fonts/cursor/scale) is modules/plasma-desktop.nix
-# (plasma-manager, imported from each host's home.nix).
+# Shared KDE Plasma 6 desktop (Wayland) for every host — GPU-agnostic.
 {
   # Desktop + login, both on Wayland.
   services.desktopManager.plasma6.enable = true;
@@ -17,10 +11,14 @@
   # dconf D-Bus service — needed so home-manager can apply theme/cursor settings.
   programs.dconf.enable = true;
 
-  # Keyboard: us + Bulgarian Cyrillic phonetic (QWERTY-mapped). Toggle Alt+Shift.
+  # Keyboard groups, cycled with Alt+Shift (in order):
+  #   us                – plain US QWERTY
+  #   bg(phonetic)      – Bulgarian Cyrillic, QWERTY-mapped
+  #   rs                – Serbian Cyrillic (QWERTZ, the rs default)
+  #   rs(latin)         – Serbian Latin (QWERTZ, with č/ć/š/ž/đ)
   services.xserver.xkb = {
-    layout = "us,bg";
-    variant = ",phonetic";
+    layout = "us,bg,rs,rs";
+    variant = ",phonetic,,latin";
     options = "grp:alt_shift_toggle";
   };
 
@@ -29,7 +27,7 @@
   # host gets them. Set at the system level so the SDDM-launched session actually
   # sources them (home-manager's session vars aren't sourced there).
   environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1"; # Electron/Chromium: VSCodium, code-server UI, Chrome
+    NIXOS_OZONE_WL = "1"; # Electron/Chromium: VSCodium, Chrome
     MOZ_ENABLE_WAYLAND = "1"; # Firefox
   };
 

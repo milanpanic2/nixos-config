@@ -3,7 +3,7 @@
 {
   services.tailscale = {
     enable = true;
-    # "server" turns on IP forwarding so this host can advertise the LAN subnet
+    # "server" turns on IP forwarding so a host can advertise the LAN subnet
     # (192.168.8.0/24) to the tailnet — lets VPN clients reach LAN services like
     # Kong (192.168.8.10) and the Pi-hole once routes are approved.
     useRoutingFeatures = "server";

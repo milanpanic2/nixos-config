@@ -1,11 +1,7 @@
 { config, pkgs, ... }:
 
 # NVIDIA GPU host: driver, power cap, VA-API decode, and the KWin/Vulkan pins
-# that keep Plasma + Firefox stable on NVIDIA + Wayland. Imported ONLY by hosts
-# with an NVIDIA card — every NVIDIA-specific session var lives here (not in the
-# shared modules/desktop.nix) so AMD hosts never inherit a dangling nvidia-card
-# device path or a Vulkan ICD they don't have. NixOS merges the
-# environment.sessionVariables below with desktop.nix's generic ones.
+# that keep Plasma + Firefox stable on NVIDIA + Wayland.
 {
   services.xserver.videoDrivers = [ "nvidia" ];
 

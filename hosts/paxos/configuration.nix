@@ -5,10 +5,10 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/desktop.nix
-    ../../modules/gpu/amd.nix
-    ../../modules/openssh.nix
-    ../../modules/tailscale.nix
+    ../../modules/system/desktop.nix
+    ../../modules/system/gpu/amd.nix
+    ../../modules/system/openssh.nix
+    ../../modules/system/tailscale.nix
   ];
 
   networking.hostName = "paxos";

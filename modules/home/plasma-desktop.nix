@@ -6,18 +6,10 @@
 }:
 
 # Reusable KDE Plasma 6 desktop look: a single top panel, fonts, cursor, and one
-# HiDPI knob (desktop.scale). Pure home-manager + plasma-manager, so any host's
-# home.nix just imports this file and sets desktop.scale — the look is identical
-# everywhere with no per-machine GUI setup.
-#
-# overrideConfig is OFF: plasma-manager asserts the settings declared here but does
-# NOT wipe the rest, so live GUI changes persist across rebuilds (nix seeds the
-# look; the GUI stays authoritative for anything not declared below). It was true
-# — the "wipe and rewrite every generation" mode — which is why hand-tweaks kept
-# reverting. Trade-off: desktop state now lives in ~/.config, so it's no longer
-# fully reproducible from this flake. Flip back to true to reclaim that.
-# Display scale is the one exception — Plasma keeps it per-monitor (keyed by EDID
-# hash) with no static option, so it's seeded via a run-once login hook below.
+# HiDPI knob (desktop.scale). Pure home-manager + plasma-manager.
+# overrideConfig is OFF: plasma-manager asserts the settings declared here,
+# so fully reproducible from this flake. Flip back to true to reclaim that.
+# Display scale is the one exception — Plasma keeps it per-monitor.
 let
   cfg = config.desktop;
 in
@@ -37,8 +29,6 @@ in
 
   config.programs.plasma = {
     enable = true;
-    # false → GUI changes persist (plasma-manager only asserts what's declared
-    # below, it never wipes). true was the "always fresh" reset-every-rebuild mode.
     overrideConfig = false;
 
     workspace.lookAndFeel = "org.kde.breezedark.desktop";
@@ -49,21 +39,12 @@ in
       size = 24;
     };
 
-    # Wallpaper — DarkestHour, a KPackage shipped by plasma-workspace-wallpapers.
-    # Declared here because overrideConfig (above) rewrites the managed Plasma rc
-    # files on every rebuild/login; without this, any GUI pick reverts to default.
     workspace.wallpaper =
       "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/DarkestHour";
 
-    # Lock screen uses the same image.
     kscreenlocker.appearance.wallpaper =
       "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/DarkestHour";
 
-    # Font roles split by purpose. UI chrome (general, small, toolbar, menu,
-    # window titles) is PROPORTIONAL Noto Sans (cfg.fonts.sans) — monospace looks
-    # wide and clunky in menus and titlebars. Only fixedWidth stays monospace,
-    # matching the Konsole profile below. Families AND sizes come from
-    # modules/fonts.nix (the single source of truth); nothing is named here.
     fonts =
       let
         sans = size: {
@@ -78,18 +59,13 @@ in
       {
         general = sans cfg.fonts.sizes.ui;
         small = sans cfg.fonts.sizes.small;
-        # Menu bar + toolbar labels use the SMALL size, not ui: at scale 1.75 the
-        # 12pt ui font (≈21px) made the top chrome rows (menu bar, Kate/Konsole
-        # toolbars) tall. These two rows are pure chrome, so 8pt (≈14px, lands on
-        # whole pixels) shrinks them without touching document text or the panel.
         toolbar = sans cfg.fonts.sizes.small;
         menu = sans cfg.fonts.sizes.small;
         windowTitle = sans cfg.fonts.sizes.ui;
         fixedWidth = mono cfg.fonts.sizes.ui;
       };
 
-    # Four virtual desktops in a single row, like XFCE's default workspaces — the
-    # pager widget in the panel is empty/pointless with Plasma's default of one.
+    # Four virtual desktops in a single row.
     kwin.virtualDesktops = {
       number = 4;
       rows = 1;
@@ -112,8 +88,7 @@ in
         Left = "None";
         TopLeft = "None";
       };
-      # Slim window frame: no side/bottom borders and small titlebar buttons,
-      # so the titlebar strip is as short as the (reduced) title font allows.
+      # Slim window frame: no side/bottom borders and small titlebar buttons.
       "org.kde.kdecoration2" = {
         BorderSize = "None";
         BorderSizeAuto = false;
@@ -124,26 +99,11 @@ in
     # the window-title font height instead of being padded out by big buttons.
     configFile.breezerc."Windeco".ButtonSize = "ButtonSmall";
 
-    # Hide both Konsole toolbars (main + session). Konsole stores each toolbar's
-    # visibility as a NESTED subgroup of its window group, keyed by the toolbar's
-    # objectName: [MainWindow][mainToolBar] / [MainWindow][sessionToolbar] with
-    # Hidden=true. plasma-manager renders the "Group][SubGroup" attr name verbatim
-    # into the bracket header. overrideConfig means the GUI "Settings > Toolbars"
-    # toggle won't stick across rebuilds, so it's declared here instead. Verified
-    # via dbus: a konsole launched with these set reports isToolBarVisible=false.
+    # Hide both Konsole toolbars (main + session).
     configFile.konsolerc."MainWindow][mainToolBar".Hidden = true;
     configFile.konsolerc."MainWindow][sessionToolbar".Hidden = true;
 
-    # Konsole tab bar. The profile (font/size) is set via programs.konsole below;
-    # these are the global tab-bar behaviours that live in konsolerc:
-    #   CloseTabOnMiddleMouseButton → middle-click a tab to close it (the × is
-    #     hidden, see the QSS below — so this is how you close a tab)
-    #   TabBarVisibility            → always show the bar (even with one tab)
-    #   ExpandTabWidth = false      → tabs stay their own width (visible gaps)
-    #   TabBarUseUserStyleSheet     → apply the QSS below for visible separators
-    # NOTE: CloseTabButton is omitted on purpose — it doesn't reliably hide the
-    # per-tab × (Konsole shows it anyway), so the QSS does it instead. Konsole
-    # also can't stack tabs on multiple rows, so that's intentionally absent.
+    # Konsole tab bar config.
     configFile.konsolerc.TabBar = {
       CloseTabOnMiddleMouseButton = true;
       NewTabButton = false;
@@ -156,8 +116,6 @@ in
     panels = [
       {
         location = "top";
-        # Logical px (Plasma multiplies by the display scale). 32 is the normal
-        # bar; drop toward 24 only if the tray/clock feel too tall.
         height = 32;
         widgets = [
           "org.kde.plasma.kickoff"
@@ -196,8 +154,7 @@ in
     };
   };
 
-  # Konsole profile: family and size from modules/fonts.nix (mono +
-  # sizes.terminal). This only sets the DEFAULT; Ctrl+= / Ctrl+- still zoom live.
+  # Konsole profile.
   config.programs.konsole = {
     enable = true;
     defaultProfile = "Main";
@@ -209,10 +166,7 @@ in
     };
   };
 
-  # Stylesheet that clearly separates Konsole tabs (the default bar runs them
-  # together). Referenced by TabBarUserStyleSheetFile above. A real gap between
-  # tabs (margin) plus a light border makes the boundaries obvious on a dark
-  # theme; the selected tab gets the full highlight colour so it stands out.
+  # Stylesheet that clearly separates Konsole tabs.
   config.xdg.configFile."konsole/tabbar.qss".text = ''
     QTabBar::tab {
       border: 1px solid palette(light);

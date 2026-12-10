@@ -1,0 +1,24 @@
+{
+  "name": "dark-plus",
+  "extends": "builtin://dark",
+
+  "//": "VSCode Dark+ palette. The split that matters: syntax.function (yellow)",
+  "//2": "!= syntax.variable (light blue). This only visibly differs once",
+  "//3": "editor.enable_semantic_tokens_full is on (set in config.json), because",
+  "//4": "basedpyright is what tells Fresh which identifiers are functions.",
+  "//5": "builtin://dark's selection_bg [50,50,60] is nearly invisible; use the",
+  "//6": "real VSCode Dark+ selection blue (#264F78) so selections stand out.",
+  "editor": {
+    "selection_bg": [38, 79, 120]
+  },
+
+  "syntax": {
+    "keyword":   [86, 156, 214],
+    "variable":  [156, 220, 254],
+    "function":  [220, 220, 170],
+    "property":  [156, 220, 254],
+    "constant":  [181, 206, 168],
+    "number":    [181, 206, 168],
+    "attribute": [86, 156, 214]
+  }
+}

@@ -17,10 +17,7 @@
     };
   };
 
-  fonts.fontconfig.defaultFonts = {
-    sansSerif = [ "Noto Sans" ];
-    monospace = [ "Noto Sans Mono" ];
-  };
+  # Fonts come from modules/fonts.nix (config.desktop.fonts.*) via sharedModules.
 
   programs.firefox.enable = true;
 }

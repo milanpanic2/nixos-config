@@ -1,0 +1,5 @@
+# ~/.config/fresh is a symlink to this dir (see ../fresh.nix), so Fresh writes
+# its runtime scaffolding here. Track config.json + themes/; ignore the rest.
+tsconfig.json
+types/
+*.hm-bak

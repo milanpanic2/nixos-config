@@ -21,6 +21,7 @@
       "--write-kubeconfig-mode=644"
       "--write-kubeconfig-group=k3s"
       "--prefer-bundled-bin"
+      "--default-local-storage-path /home/k3s-storage"
       "--tls-san 192.168.8.208"
       "--tls-san 100.93.156.114" # tailscale IP
       "--tls-san nixos-1" # tailscale MagicDNS hostname

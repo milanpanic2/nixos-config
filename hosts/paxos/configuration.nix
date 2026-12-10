@@ -5,8 +5,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/graphical.nix
-    ../../modules/plasma.nix
+    ../../modules/desktop.nix
+    ../../modules/gpu/amd.nix
     ../../modules/openssh.nix
     ../../modules/tailscale.nix
   ];

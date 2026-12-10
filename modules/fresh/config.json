@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "theme": "dark-plus.json",
+  "active_keybinding_map": "vscode",
+
+  "lsp": {
+    "python": [
+      {
+        "command": "basedpyright-langserver",
+        "enabled": true,
+        "args": ["--stdio"],
+        "auto_start": false,
+        "root_markers": ["pyproject.toml", ".venv", ".git"],
+        "process_limits": {
+          "max_memory_percent": 50,
+          "max_cpu_percent": 90,
+          "enabled": true
+        }
+      },
+      {
+        "command": ".venv/bin/ruff",
+        "enabled": true,
+        "args": ["server"],
+        "auto_start": true,
+        "root_markers": ["pyproject.toml", ".venv", ".git"],
+        "process_limits": {
+          "max_memory_percent": 50,
+          "max_cpu_percent": 90,
+          "enabled": true
+        }
+      }
+    ]
+  },
+
+  "editor": {
+    "cursor_style": "steady_block",
+    "tab_size": 4,
+    "use_tabs": false,
+    "enable_inlay_hints": false,
+    "enable_semantic_tokens_full": false,
+    "completion_popup_auto_show": true,
+    "diagnostics_inline_text": false,
+    "quick_suggestions_delay_ms": 20,
+    "indentation_guide": "all",
+    "show_horizontal_scrollbar": false,
+    "status_bar": {
+      "left": ["{trust}", "{remote}", "{terminal_restart}", "{cursor}", "{diagnostics}", "{cursor_count}", "{search_nav}", "{messages}"],
+      "right": ["{workboard:attention}", "{read_only}", "{line_ending}", "{encoding}", "{language}", "{lsp}", "{warnings}", "{update}", "{palette}"]
+    }
+  },
+
+  "file_browser": {
+    "show_hidden": true
+  },
+
+  "languages": {
+    "python": {
+      "format_on_save": true,
+      "indent": {
+        "increase_indent_pattern": ":\\s*(#.*)?$",
+        "dedent_next_line_pattern": "^\\s*(return|pass|raise|break|continue)\\b"
+      },
+      "formatter": {
+        "command": ".venv/bin/ruff",
+        "args": ["format", "--stdin-filename", "$FILE", "-"],
+        "stdin": true,
+        "timeout_ms": 10000
+      }
+    }
+  },
+
+  "keybindings": [
+    {
+      "key": "f",
+      "modifiers": ["ctrl", "shift"],
+      "action": "open_live_grep",
+      "when": "normal"
+    },
+    {
+      "key": "Enter",
+      "action": "completion_accept",
+      "when": "completion"
+    },
+    {
+      "key": "Left",
+      "modifiers": ["shift"],
+      "action": "select_left",
+      "when": "normal"
+    },
+    {
+      "key": "Right",
+      "modifiers": ["shift"],
+      "action": "select_right",
+      "when": "normal"
+    },
+    {
+      "key": "Up",
+      "modifiers": ["shift"],
+      "action": "select_up",
+      "when": "normal"
+    },
+    {
+      "key": "Down",
+      "modifiers": ["shift"],
+      "action": "select_down",
+      "when": "normal"
+    },
+    {
+      "key": "n",
+      "modifiers": ["alt"],
+      "action": "find_next",
+      "when": "searchPrompt"
+    },
+    {
+      "key": "p",
+      "modifiers": ["alt"],
+      "action": "find_previous",
+      "when": "searchPrompt"
+    }
+  ],
+  "plugins": {
+    "welcome_screen": {
+      "settings": {
+        "show_on_startup": false
+      },
+      "enabled": true
+    },
+    "orchestrator": {
+      "settings": {
+        "auto_open_dock": "never"
+      },
+      "enabled": true
+    },
+    "vi_mode": {
+      "enabled": true,
+      "settings": {
+        "auto_start": false,
+        "arrow_keys": true,
+        "search_word_under_cursor": true
+      }
+    },
+    "workboard": {
+      "enabled": true,
+      "settings": {
+        "status_bar_beacon": true
+      }
+    }
+  },
+  "check_for_updates": false,
+  "auto_attach": false
+}

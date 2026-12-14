@@ -5,7 +5,7 @@
     ../../modules/home/plasma-desktop.nix
     ../../modules/home/opencode.nix
     ../../modules/home/fresh.nix
-    ../../modules/home/vscodium.nix
+    ../../modules/home/positron.nix
   ];
 
   desktop.scale = 1.75;

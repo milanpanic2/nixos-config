@@ -6,10 +6,10 @@
   "lsp": {
     "python": [
       {
-        "command": "basedpyright-langserver",
+        "command": "pyrefly",
         "enabled": true,
-        "args": ["--stdio"],
-        "auto_start": false,
+        "args": ["lsp"],
+        "auto_start": true,
         "root_markers": ["pyproject.toml", ".venv", ".git"],
         "process_limits": {
           "max_memory_percent": 50,
@@ -37,7 +37,7 @@
     "tab_size": 4,
     "use_tabs": false,
     "enable_inlay_hints": false,
-    "enable_semantic_tokens_full": false,
+    "enable_semantic_tokens_full": true,
     "completion_popup_auto_show": true,
     "diagnostics_inline_text": false,
     "quick_suggestions_delay_ms": 20,
@@ -55,7 +55,7 @@
 
   "languages": {
     "python": {
-      "format_on_save": true,
+      "format_on_save": false,
       "indent": {
         "increase_indent_pattern": ":\\s*(#.*)?$",
         "dedent_next_line_pattern": "^\\s*(return|pass|raise|break|continue)\\b"

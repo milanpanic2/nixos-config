@@ -50,8 +50,8 @@ in
     role = "server";
     package = pkgs.k3s_1_35;
     extraFlags = toString ([
-      "--disable traefik"
-      "--disable servicelb" # metallb
+      "--disable traefik" # we run our own Traefik via Helm (argocd-apps/traefik.yaml)
+      # servicelb (klipper) stays enabled: single-node LB, Traefik binds the host IP directly
       "--write-kubeconfig-mode=644"
       "--write-kubeconfig-group=k3s"
       "--prefer-bundled-bin"
@@ -80,8 +80,10 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [
-    53
-    6443
+    6443 # k3s apiserver
+    80    # Traefik ingress (klipper binds these on the node)
+    443
+    2222  # Forgejo git-SSH (host sshd owns 22)
   ];
   networking.firewall.allowedUDPPorts = [ 8472 ];
   networking.firewall.checkReversePath = "loose";

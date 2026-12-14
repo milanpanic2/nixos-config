@@ -15,7 +15,6 @@ in
     ../../modules/system/desktop.nix
     ../../modules/system/k3s.nix
     ../../modules/system/openssh.nix
-    ../../modules/system/pihole.nix
     ../../modules/system/tailscale.nix
   ];
 

@@ -3,17 +3,13 @@
 {
   services.tailscale = {
     enable = true;
-    # "server" turns on IP forwarding so a host can advertise the LAN subnet
-    # (192.168.8.0/24) to the tailnet — lets VPN clients reach LAN services like
-    # Kong (192.168.8.10) and the Pi-hole once routes are approved.
+    # for server: sudo tailscale up --advertise-routes=192.168.8.1/32,192.168.8.2/32 + Tailscale admin advertised routes enabled
+    # for clients: tailscale up --accept-routes
     useRoutingFeatures = "server";
-    # openFirewall (default true) opens the WireGuard UDP port for tailscaled.
   };
 
-  # Trust the tailnet interface so the firewall doesn't drop DNS (:53) or other
-  # traffic coming from VPN clients. Pi-hole already listens on 0.0.0.0:53 and
-  # accepts non-local queries (FTLCONF_dns_listeningMode = "all"), so it answers
-  # on this host's Tailscale IP automatically.
+  # Trust the tailnet interface so the firewall doesn't drop traffic coming from
+  # VPN clients (ingress on :80/:443, the k3s API on :6443, etc.).
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   # CLI available for `tailscale up`, status, etc.

@@ -27,7 +27,7 @@
   # host gets them. Set at the system level so the SDDM-launched session actually
   # sources them (home-manager's session vars aren't sourced there).
   environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1"; # Electron/Chromium: VSCodium, Chrome
+    NIXOS_OZONE_WL = "1"; # Electron/Chromium: Positron, Chrome
     MOZ_ENABLE_WAYLAND = "1"; # Firefox
   };
 

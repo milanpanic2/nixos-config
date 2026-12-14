@@ -40,7 +40,7 @@ in
       editor = lib.mkOption {
         type = lib.types.ints.positive;
         default = 16;
-        description = "Code editor (VSCodium) and its integrated terminal.";
+        description = "Code editor and its integrated terminal.";
       };
     };
   };

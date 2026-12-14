@@ -7,7 +7,10 @@
 {
   home.packages = [
     fresh.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pkgs.basedpyright # basedpyright-langserver on PATH needed for simplicity
+    pkgs.pyrefly # `pyrefly lsp` on PATH — sole Python language server (types,
+    # completion, navigation, diagnostics). Same binary VSCodium points at via
+    # pyrefly.lspPath. Replaced basedpyright entirely. Ruff (format/lint) is the
+    # project's .venv/bin/ruff, configured in fresh/config.json.
   ];
 
   # Directory-level out-of-store symlink. 

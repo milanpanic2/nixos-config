@@ -105,8 +105,17 @@ in
 
     # Konsole tab bar config.
     configFile.konsolerc.TabBar = {
-      CloseTabOnMiddleMouseButton = true;
+      # No per-tab "×" and no "+" new-tab button — close with middle-click
+      # instead. CloseTabButton is an ENUM, not a bool: Konsole reads it as
+      # KonsoleSettings::closeTabButton() and does setTabsClosable(value == 0),
+      # where 0=OnEachTab (default), 1=OnTabBar, 2=None. KConfig stores enums by
+      # their choice NAME (like TabBarVisibility=AlwaysShowTabBar). Writing the
+      # bool `false` is not a valid choice, so KConfig silently falls back to the
+      # default OnEachTab — which is exactly why the × kept coming back. "None"
+      # is the value that makes setTabsClosable(false), removing the × entirely.
+      CloseTabButton = "None";
       NewTabButton = false;
+      CloseTabOnMiddleMouseButton = true;
       TabBarVisibility = "AlwaysShowTabBar";
       ExpandTabWidth = false;
       TabBarUseUserStyleSheet = true;
@@ -166,26 +175,32 @@ in
     };
   };
 
-  # Stylesheet that clearly separates Konsole tabs.
+  # Stylesheet that clearly separates Konsole tabs. Konsole reads this file and
+  # calls setStyleSheet() on the TabbedViewContainer when TabBarUseUserStyleSheet
+  # is on (ViewContainer.cpp), so these QTabBar::tab rules do take effect — the
+  # previous version was just too low-contrast (a palette(mid) border on a
+  # palette(window) tab) to be visibly different from Breeze's default. This uses
+  # a gap between tabs plus a solid highlighted + bold selected tab so each tab
+  # is unmistakably its own pill. No QTabBar::close-button rule is needed: the ×
+  # is gone because CloseTabButton=None disables setTabsClosable upstream.
   config.xdg.configFile."konsole/tabbar.qss".text = ''
     QTabBar::tab {
-      border: 1px solid palette(light);
-      border-radius: 3px;
-      padding: 4px 12px;
-      margin: 2px 4px;
+      border: 1px solid palette(dark);
+      border-radius: 4px;
+      padding: 4px 16px;
+      margin: 3px 4px;
+      background: palette(window);
+      color: palette(text);
     }
     QTabBar::tab:selected {
       border: 1px solid palette(highlight);
       background: palette(highlight);
       color: palette(highlighted-text);
+      font-weight: bold;
     }
     QTabBar::tab:!selected:hover {
+      border: 1px solid palette(highlight);
       background: palette(midlight);
-    }
-    /* Hide the per-tab × entirely; close tabs with middle-click instead. */
-    QTabBar::close-button {
-      image: none;
-      width: 0px;
     }
   '';
 }

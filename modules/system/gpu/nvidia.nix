@@ -21,19 +21,28 @@
 
   # Stable /dev/dri/nvidia-card symlink for the GPU the display is wired to, so
   # KWIN_DRM_DEVICES can point at it by a fixed name (kernel card numbering isn't
-  # stable across boots). The PCI address is this host's NVIDIA slot.
+  # stable across boots). 0000:01:00.0 is the TOP PCIe x16 slot, which now holds
+  # the RTX 4070 (display card). The RTX 3090 lives in the second slot and is
+  # compute-only (Kubernetes), so it must NOT be the display card. If after a
+  # card swap the top slot isn't 01:00.0, run `nvidia-smi --query-gpu=name,pci.bus_id
+  # --format=csv` and update this address to the 4070's bus id.
   services.udev.extraRules = ''
     KERNEL=="card*", KERNELS=="0000:01:00.0", SUBSYSTEM=="drm" SYMLINK+="dri/nvidia-card"
   '';
 
-  # Cap GPU to 260 W (range 100–365) to keep temps in the high-70s under load.
+  # Cap ONLY the RTX 3090 (compute/cluster card) to 260 W (range 100–365) to keep
+  # temps in the high-70s under load. The 4070 (display card) is left at its stock
+  # cap, which is well below 260 W. We select the 3090 by its UUID (-i), which is
+  # burned into the card and does NOT change when it moves between PCIe slots or
+  # the driver renumbers devices — unlike the PCI bus id or index. Get it with
+  # `nvidia-smi --query-gpu=name,uuid --format=csv` if the card is ever replaced.
   # Timer re-applies it: the limit resets to default on driver reload or when the
-  # GPU loses all clients. Raise the number if you want more performance headroom.
+  # GPU loses all clients. Raise the number for more headroom.
   systemd.services.nvidia-power-limit = {
-    description = "Set NVIDIA GPU power limit to 260 W";
+    description = "Cap the RTX 3090 power limit to 260 W";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi --power-limit=260";
+      ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -i GPU-b5f155dd-ba4c-e794-5c6e-a34ebda636b1 --power-limit=260";
     };
   };
 

@@ -1,15 +1,24 @@
-{ config, pkgs, ... }:
+{ config, pkgs, nixpkgs-kernel, ... }:
 
-# paxos — hometown Moonlight client. AMD GPU, KDE Plasma, joins the tailnet as a
-# plain client (the subnet router lives on `nixos`).
+let
+  kernelPkgs = import nixpkgs-kernel {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system/desktop.nix
+    ../../modules/system/archives.nix
     ../../modules/system/gpu/amd.nix
+    ../../modules/system/desktop.nix
     ../../modules/system/openssh.nix
     ../../modules/system/tailscale.nix
   ];
+
+  boot.kernelPackages = kernelPkgs.linuxPackages_7_3;
+  
+  services.displayManager.autoLogin.enable = false;
 
   networking.hostName = "paxos";
 
@@ -30,10 +39,29 @@
     ];
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  programs.nix-ld.enable = true;
+
   environment.systemPackages = with pkgs; [
     wget
     btop
-    moonlight-qt # Moonlight streaming client — reaches `nixos`/Sunshine
+
+    jetbrains.idea-oss
+    jetbrains.pycharm-oss
+
+    reaper # DAW
+
+    claude-code
+
+    nil # nix-ide LSP
+    nixfmt # nix formatter
+    shellcheck # shell linting
+    clang-tools # clangd LSP
+    python3 # needed by basedpyright
   ];
 
   # Keep /etc/nixos owned by mpanic2 across rebuilds.

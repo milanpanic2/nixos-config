@@ -99,10 +99,6 @@ in
     # the window-title font height instead of being padded out by big buttons.
     configFile.breezerc."Windeco".ButtonSize = "ButtonSmall";
 
-    # Hide both Konsole toolbars (main + session).
-    configFile.konsolerc."MainWindow][mainToolBar".Hidden = true;
-    configFile.konsolerc."MainWindow][sessionToolbar".Hidden = true;
-
     # Konsole tab bar config.
     configFile.konsolerc.TabBar = {
       # No per-tab "×" and no "+" new-tab button — close with middle-click
@@ -202,5 +198,14 @@ in
       border: 1px solid palette(highlight);
       background: palette(midlight);
     }
+  '';
+
+  # KF6 toolbar visibility lives exclusively in the Qt binary window state blob.
+  # Neither KConfig Hidden=true nor kxmlgui overrides work. The State= value
+  # below is the original blob from konsolestaterc with the visible byte for
+  # mainToolBar (offset 200) and sessionToolbar (offset 249) flipped 01→00.
+  config.home.file.".local/state/konsolestaterc".text = ''
+    [MainWindow]
+    State=AAAA/wAAAAD9AAAAAQAAAAAAAAAAAAAAAPwCAAAAAvsAAAAcAFMAUwBIAE0AYQBuAGEAZwBlAHIARABvAGMAawAAAAAA/////wAAASEA////+wAAACIAUQB1AGkAYwBrAEMAbwBtAG0AYQBuAGQAcwBEAG8AYwBrAAAAAAD/////AAABfgD///8AAAOPAAABpgAAAAQAAAAEAAAACAAAAAj8AAAAAQAAAAIAAAACAAAAFgBtAGEAaQBuAFQAbwBvAGwAQgBhAHIAAAAAAP////8AAAAAAAAAAAAAABwAcwBlAHMAcwBpAG8AbgBUAG8AbwBsAGIAYQByAAAAANb/////AAAAAAAAAAA=
   '';
 }

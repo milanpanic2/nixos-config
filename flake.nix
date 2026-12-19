@@ -22,11 +22,16 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Fresh — a non-modal terminal editor (Rust).
     fresh.url = "github:sinelaw/fresh";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-kernel, home-manager, plasma-manager, fresh, ... }:
+  outputs = { self, nixpkgs, nixpkgs-kernel, home-manager, plasma-manager, fresh, nur, ... }:
     let
       # Defaults applied to every host — the one place to change them. Each host's
       # configuration.nix imports only its own flavour of modules on top of this.
@@ -69,8 +74,8 @@
       };
 
       # Build a host: its own module set + the shared defaults + home-manager.
-      mkHost = { module, user, home }: nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit nixpkgs-kernel; };
+      mkHost = { module, user, home, extraSpecialArgs ? {} }: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nixpkgs-kernel; } // extraSpecialArgs;
         modules = [
           shared
           module
@@ -111,6 +116,7 @@
           module = ./hosts/paxos/configuration.nix;
           user = "mpanic2";
           home = ./hosts/paxos/home.nix;
+          extraSpecialArgs = { inherit nur; };
         };
       };
     };

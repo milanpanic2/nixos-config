@@ -1,4 +1,4 @@
-{ config, pkgs, nixpkgs-kernel, ... }:
+{ config, pkgs, nixpkgs-kernel, nur, ... }:
 
 let
   kernelPkgs = import nixpkgs-kernel {
@@ -15,6 +15,8 @@ in
     ../../modules/system/openssh.nix
     ../../modules/system/tailscale.nix
   ];
+
+  nixpkgs.overlays = [ nur.overlays.default ];
 
   boot.kernelPackages = kernelPkgs.linuxPackages_7_3;
   

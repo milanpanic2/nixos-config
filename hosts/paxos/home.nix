@@ -41,6 +41,9 @@
         "media.rdd-ffmpeg.enabled" = true;
         "media.hardware-video-decoding.force-enabled" = true;
       };
+      extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
+        enhanced-h264ify
+      ];
     };
   };
 }
